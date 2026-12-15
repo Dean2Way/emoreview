@@ -11,13 +11,17 @@ from scraper import ScraperError, ambil_ulasan
 
 app = Flask(__name__)
 
-SENT_LABELS = ["negative", "neutral", "positive"]
-mlp_sent = joblib.load("models/model_sentimen.pkl")
-tfidf_sent = joblib.load("models/tfidf_sentimen.pkl")
+# Path absolut supaya model ketemu di mana pun aplikasi dijalankan (lokal maupun Vercel)
+BASE = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.join(BASE, "models")
 
-mlp_emo = joblib.load("models/model_emosi.pkl")
-tfidf_emo = joblib.load("models/tfidf_emosi.pkl")
-EMO_LABELS = joblib.load("models/labels_emosi.pkl")        # urutan alfabet dari train_emosi.py
+SENT_LABELS = ["negative", "neutral", "positive"]
+mlp_sent = joblib.load(os.path.join(MODEL_DIR, "model_sentimen.pkl"))
+tfidf_sent = joblib.load(os.path.join(MODEL_DIR, "tfidf_sentimen.pkl"))
+
+mlp_emo = joblib.load(os.path.join(MODEL_DIR, "model_emosi.pkl"))
+tfidf_emo = joblib.load(os.path.join(MODEL_DIR, "tfidf_emosi.pkl"))
+EMO_LABELS = joblib.load(os.path.join(MODEL_DIR, "labels_emosi.pkl"))   # urutan alfabet dari train_emosi.py
 
 NAMA_SENT = {"negative": "Negatif", "neutral": "Netral", "positive": "Positif"}
 MAKS_ULASAN = 500
@@ -127,7 +131,7 @@ def index():
             ctx["hasil"] = {
                 "total": len(hasil), "dipotong": dipotong, "maks": MAKS_ULASAN,
                 "sentimen": sent, "emosi": emo,
-                "detail": hasil, "banyak": len(hasil) > 1, "banyak": len(hasil) > 1,
+                "detail": hasil, "banyak": len(hasil) > 1,
             }
         except (ValueError, ScraperError) as e:
             ctx["error"] = str(e)
@@ -139,6 +143,8 @@ def index():
 
 @app.route("/evaluasi")
 def evaluasi():
+    # CATATAN: angka di bawah ditulis manual dari hasil training.
+    # Kalau model dilatih ulang, perbarui angkanya agar sama dengan Hasil_train*.txt
     model_data = [
         {
             "title": "Sentimen",
@@ -178,7 +184,7 @@ def evaluasi():
 def evaluation_image(filename):
     if filename not in ASET_EVALUASI:
         abort(404)
-    return send_from_directory(os.path.join(app.root_path, "models"), filename)
+    return send_from_directory(MODEL_DIR, filename)
 
 
 if __name__ == "__main__":
