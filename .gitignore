@@ -1,0 +1,4 @@
+﻿data/
+models/cache_clean_*.pkl
+__pycache__/
+.env

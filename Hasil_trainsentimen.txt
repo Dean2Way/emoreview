@@ -1,0 +1,60 @@
+﻿Jumlah train: 14780
+label
+positive    8221
+negative    5411
+neutral     1148
+Name: count, dtype: int64 
+
+Preprocessing (stemming pertama kali agak lama, tunggu)...
+Iteration 1, loss = 0.52821390
+Validation score: 0.956222
+Iteration 2, loss = 0.07167953
+Validation score: 0.973652
+Iteration 3, loss = 0.02404847
+Validation score: 0.980138
+Iteration 4, loss = 0.01322110
+Validation score: 0.976895
+Iteration 5, loss = 0.00974693
+Validation score: 0.980138
+Iteration 6, loss = 0.00799442
+Validation score: 0.977706
+Iteration 7, loss = 0.00684976
+Validation score: 0.978922
+Iteration 8, loss = 0.00595369
+Validation score: 0.979327
+Iteration 9, loss = 0.00528947
+Validation score: 0.978516
+Validation score did not improve more than tol=0.000100 for 5 consecutive epochs. Stopping.
+
+===== valid =====
+Accuracy : 0.8857
+F1 macro : 0.8412
+              precision    recall  f1-score   support
+
+    negative      0.818     0.898     0.856       394
+     neutral      0.804     0.687     0.741       131
+    positive      0.940     0.914     0.927       735
+
+    accuracy                          0.886      1260
+   macro avg      0.854     0.833     0.841      1260
+weighted avg      0.887     0.886     0.885      1260
+
+
+===== test =====
+Accuracy : 0.774
+F1 macro : 0.7307
+              precision    recall  f1-score   support
+
+    negative      0.731     0.907     0.810       204
+     neutral      0.625     0.511     0.562        88
+    positive      0.897     0.755     0.820       208
+
+    accuracy                          0.774       500
+   macro avg      0.751     0.724     0.731       500
+weighted avg      0.782     0.774     0.770       500
+
+
+Model tersimpan di folder models
+positive  <- barangnya bagus banget, pengiriman cepat, penjual ramah
+negative  <- kecewa berat, barang rusak dan tidak sesuai foto
+negative  <- barang sudah sampai, belum dicoba

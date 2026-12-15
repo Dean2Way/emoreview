@@ -1,0 +1,87 @@
+﻿Jumlah data: 5400
+label
+Happy      1770
+Sadness    1202
+Fear        920
+Love        809
+Anger       699
+Name: count, dtype: int64 
+
+train/valid/test: 3780 810 810
+Preprocessing...
+Iteration 1, loss = 1.56192073
+Validation score: 0.740323
+Iteration 2, loss = 1.21159428
+Validation score: 0.787097
+Iteration 3, loss = 0.63877686
+Validation score: 0.838710
+Iteration 4, loss = 0.29394273
+Validation score: 0.861290
+Iteration 5, loss = 0.15954219
+Validation score: 0.877419
+Iteration 6, loss = 0.10109412
+Validation score: 0.888710
+Iteration 7, loss = 0.07156593
+Validation score: 0.893548
+Iteration 8, loss = 0.05550874
+Validation score: 0.898387
+Iteration 9, loss = 0.04619904
+Validation score: 0.896774
+Iteration 10, loss = 0.03872263
+Validation score: 0.898387
+Iteration 11, loss = 0.03428655
+Validation score: 0.900000
+Iteration 12, loss = 0.03285298
+Validation score: 0.901613
+Iteration 13, loss = 0.02896436
+Validation score: 0.903226
+Iteration 14, loss = 0.02739635
+Validation score: 0.901613
+Iteration 15, loss = 0.02553647
+Validation score: 0.898387
+Iteration 16, loss = 0.02468287
+Validation score: 0.901613
+Iteration 17, loss = 0.02365254
+Validation score: 0.900000
+Iteration 18, loss = 0.02358151
+Validation score: 0.901613
+Iteration 19, loss = 0.02275041
+Validation score: 0.901613
+Validation score did not improve more than tol=0.000100 for 5 consecutive epochs. Stopping.
+
+===== valid =====
+Accuracy : 0.6123
+F1 macro : 0.5811
+              precision    recall  f1-score   support
+
+       Anger      0.423     0.448     0.435       105
+        Fear      0.496     0.500     0.498       138
+       Happy      0.794     0.740     0.766       265
+        Love      0.590     0.697     0.639       122
+     Sadness      0.586     0.550     0.567       180
+
+    accuracy                          0.612       810
+   macro avg      0.578     0.587     0.581       810
+weighted avg      0.618     0.612     0.614       810
+
+
+===== test =====
+Accuracy : 0.6235
+F1 macro : 0.5906
+              precision    recall  f1-score   support
+
+       Anger      0.420     0.524     0.466       105
+        Fear      0.529     0.457     0.490       138
+       Happy      0.810     0.752     0.780       266
+        Love      0.569     0.645     0.605       121
+     Sadness      0.619     0.606     0.612       180
+
+    accuracy                          0.623       810
+   macro avg      0.590     0.596     0.591       810
+weighted avg      0.633     0.623     0.626       810
+
+
+Model emosi tersimpan.
+Love       <- barangnya bagus banget, saya suka sekali
+Anger      <- kecewa, barang rusak, penjual tidak bertanggung jawab
+Sadness    <- sedih banget barangnya tidak sesuai harapan
